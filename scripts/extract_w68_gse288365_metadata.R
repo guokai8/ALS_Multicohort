@@ -6,6 +6,7 @@ script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = 
 source(file.path(dirname(normalizePath(script_file, mustWork = FALSE)), "p01_paths.R"))
 src <- file.path(p01_source_data_root(), "GSE288365", "seurat")
 out <- file.path(p01_project_root(), "results", "W68_GSE288365_replication", "inputs")
+dir.create(out, recursive = TRUE, showWarnings = FALSE)
 tmp <- tempfile(fileext = ".rds")
 cols <- c("sample", "barcode", "condition", "condition_general", "manual", "MN_dist_group", "MN_adjacent", "MN_dist_map",
           "IBA1_positive", "nCount_Spatial", "nFeature_Spatial")

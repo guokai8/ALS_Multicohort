@@ -2,9 +2,9 @@
 
 Analysis code for:
 
-> Guo K, Wang Z. *Cross-platform validation of an ALS glial transcriptomic signature reveals a ventral-horn myeloid–glial response.* Manuscript submitted to *Molecular Neurodegeneration*.
+> Guo K, Wang Z. *A coordinated multicellular glial response marks spinal motor territories in ALS.* Manuscript in preparation.
 
-The study uses a donor-level discovery cohort (GSE330130) only to define candidate ALS-up and ALS-down modules from astrocyte-compartment nuclei. It then tests them in five external single-nucleus contrasts from four studies and in the NYGC ALS Consortium bulk RNA-seq resource, under a time-stamped analysis plan with seventeen amendments. Exploratory analyses place the reproducible programme in its cell-source, pathway, ligand-receptor and Visium spatial context.
+The study uses a donor-level discovery cohort (GSE330130) only to define candidate ALS-up and ALS-down modules from astrocyte-compartment nuclei. It then tests them in five external single-nucleus contrasts from four studies and in the NYGC ALS Consortium bulk RNA-seq resource, under a time-stamped analysis plan with twenty-five amendments. Spatial, lineage and protein analyses (W66–W87) map the signature across spinal motor and sensory territories and resolve its myeloid, vascular and astrocytic components.
 
 ## Contents
 
@@ -12,8 +12,8 @@ The study uses a donor-level discovery cohort (GSE330130) only to define candida
 |---|---|
 | `scripts/` | All analysis scripts, Python and R (see the pipeline below) |
 | `scripts/figures_v2/` | R panel scripts (ggplot2 + patchwork); `compose_figures_v3.R` assembles the submitted main Figures 1-5, Supplementary Figures S1-S10 and the graphical abstract |
-| `docs/analysis_plans/` | The frozen analysis plan (v1.0) and Amendments 1-17, byte-identical to the files whose SHA-256 values are listed in Supplementary Table S1 |
-| `docs/analyses/` | One README per analysis (W32-W75): design, results and reading |
+| `docs/analysis_plans/` | The frozen analysis plan (v1.0) and Amendments 1-25, byte-identical to the files whose SHA-256 values are listed in Supplementary Table S1 |
+| `docs/analyses/` | One README per analysis (W32-W87): design, results and reading |
 | `docs/supplementary_tables/` | Supplementary Tables S1-S4 (TSV), as submitted |
 | `metadata/` | Small sample manifests derived from public metadata and read by the scripts |
 
@@ -45,6 +45,7 @@ GSE287257/files/pre/processed/   GSE287257_als_spinal.h5ad (Zelic et al.)
 Other_Datasets/Pineda_snRNAseq/synapse_download/Processed Data/   Synapse syn51105515 per-sample matrices
 Other_Datasets/Multiome_Dataset/files/                            Zenodo 10.5281/zenodo.18370646 (Ulm/DZNE)
 Other_Datasets/Masrori2025_NatNeuro/files/                        41593_2025_2075_MOESM2_ESM.xlsx (Masrori et al. supplement)
+Other_Datasets/ONeill2025_DANCer/                                 NIHMS2069122-supplement-3.xlsx (O'Neill et al. 2025 Supplementary Data 2, PMC12011103)
 GSE330224/                       GSE330224_{LSC,MTC}_VISIUM_COUNTS.h5ad (Visium spatial)
 GSE288365/seurat/                GSE288365_*_SeuratObject.rds.gz (Visium CytAssist, cervical cord)
 Other_Datasets/NYGC_ALS_Consortium/files/                         count_data_NYGC_ALS_Consortium.csv.gz, NYGC_Flagship_ST_1_3_Metadata.xlsx and NYGC_Flagship_ST_4_16_expression.xlsx
@@ -95,7 +96,10 @@ Run the scripts from the repository root in this order. Each `results/<analysis>
 | **12g. Generic inflammation, microglial and ageing signatures** (Amendment 15) | `run_w73_generic_signature_comparison.R` (uses the W67 and W68 territory inputs) | W73 |
 | **12h. Within-lineage source test** (Amendment 16; mixed result, not used in the manuscript conclusions) | `run_w74_within_lineage_source.R` (uses the W01 lineage pseudobulk, the W33 diagnosis bridge, and the W56 and W72 lineage pseudobulk) | W74 |
 | **12i. Independent spinal-cord proteome** (Amendment 17) | `run_w75_spinal_cord_proteome.R` (reads the PXD067060 MaxQuant protein-group tables) | W75 |
+| **12j. Review analyses** (Amendments 18-25) | `run_w76_pineda_dependence.R` (Pineda BA4/BA9 shared donors); `run_w77_spatial_donor_influence.R`, `run_w78_myeloid_adjustment_table.R` (helpers in `w77_spatial_inputs.R`); `run_w79_discovery_permutation.R`; `build_w80_dancer_labels.py` → `run_w80_nygc_subtype_conditioning.R`; `run_w81_myeloid_territory_interaction.R`; `run_w82_onset_site.R`; `run_w83_w84_protein_and_specificity.R`; `run_w85_grey_white_coupling.R`; `run_w86_lineage_gradients.R`; `build_w87_signature_sets.py` → `run_w87_signature_generality.R` | W76-W87 |
+| **12k. Reproduction audit** | `run_a1_reproduction_audit.sh` re-runs W50-W75 into a separate project root; `compare_a1_results.py` compares every result table with a submitted copy | audit log and table comparison |
 | **13. Figures and tables** | `Rscript scripts/figures_v2/fig1_study_design.R` … `fig7_motor_territory.R`; `figS1_discovery_audit.R`, `figS2_cell_source.R`, `figS3_holdout_genes.R`, `figS4_spatial.R`, `figS5_motor_selectivity.R`, `figS6_dose_response.R`, `figS9_microglia_adjusted.R`, `figS10_mouse_cell_source.R`; `python3 scripts/build_v2_supplementary_tables.py` | `results/Figures_v2/`, `results/Supplementary_Tables_v2/` |
+| **13b. NC figures and tables** | `figures_v2/fig1_nc_design.R`, `fig2_nc_bulk.R`, `fig3_nc_territory_gradient.R`, `fig4_nc_components.R`, `fig5_nc_nuclear_design.R`, `figS*_nc_*.R` (run after the v2 panel scripts); `build_nc_supplementary_tables.py`; `build_nc_source_data.py` | `results/Figures_v2/FigNC*`, NC tables and Source Data |
 
 Several scripts check themselves against earlier outputs and stop on mismatch. For example, W60 and W61 reproduce the W58 pools, W62 reproduces the W34 fold changes, and the W55 clinical and W56 E3a gene-level source data must equal the committed set-level results.
 
