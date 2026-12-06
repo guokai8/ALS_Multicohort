@@ -10,3 +10,8 @@ data/
 .DS_Store
 __pycache__/
 .Rhistory
+
+# Third-party labels rebuilt by scripts/build_w80_dancer_labels.py; manuscript text edits stay local
+metadata/oneill2025_dancer_subtypes.tsv
+manuscript_edits/
+omnipathr-log/
